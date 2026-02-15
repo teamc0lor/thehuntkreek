@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Hunt: Kreek Edition</title>
+
+  <!-- Rounded font similar to screenshot -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-text {
+      position: absolute;
+      top: 15px;
+      font-size: 16px;
+      color: #4cc9ff;
+    }
+
+    .title {
+      font-size: 64px;
+      font-weight: 600;
+    }
+
+    .timer {
+      font-size: 48px;
+      font-weight: 600;
+    }
+
+    .cat {
+      position: absolute;
+      bottom: -5px;
+      right: 20px;
+      width: 140px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .title {
+        font-size: 36px;
+      }
+
+      .timer {
+        font-size: 28px;
+      }
+
+      .cat {
+        width: 90px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-text">🔔 Follow + Favorite to get notified about release! 🔔</div>
+
+  <div class="container">
+    <div class="title">The Hunt: Kreek Edition</div>
+    <div class="timer" id="countdown">Loading...</div>
+  </div>
+
+  <img class="cat" src="https://i.imgur.com/yAq9PHf.png" alt="cat" />
+
+  <script>
+    // Set target date: Feb 18th, 12:00 PM (local time)
+    const targetDate = new Date("February 18, 2026 12:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").textContent = "00h 00m 00s";
+        return;
+      }
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      const h = String(hours).padStart(2, '0');
+      const m = String(minutes).padStart(2, '0');
+      const s = String(seconds).padStart(2, '0');
+
+      document.getElementById("countdown").textContent = `${h}h ${m}m ${s}s`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
